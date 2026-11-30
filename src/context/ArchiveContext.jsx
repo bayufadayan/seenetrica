@@ -10,6 +10,7 @@ export function ArchiveProvider({ children }) {
     history: [],
     memories: [],
     favorites: [],
+    settings: { rating_display: "detail" },
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -82,7 +83,7 @@ export function ArchiveProvider({ children }) {
   }, []);
 
   return (
-    <ArchiveContext.Provider value={{ ...archive, loading, error, stale, refresh, applyFavorites: (favorites) => setArchive((current) => ({ ...current, favorites })) }}>
+    <ArchiveContext.Provider value={{ ...archive, loading, error, stale, refresh, applyFavorites: (favorites) => setArchive((current) => ({ ...current, favorites })), applySettings: (settings) => setArchive((current) => ({ ...current, settings })) }}>
       {children}
     </ArchiveContext.Provider>
   );

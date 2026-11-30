@@ -75,6 +75,7 @@ describe("/api/data proxy", () => {
     "createMovies",
     "logViewing",
     "updateFavorites",
+    "updateSettings",
     "syncCategorizedLibrary",
     "syncCategoryLibrary",
     "recordCategorizedViewing",

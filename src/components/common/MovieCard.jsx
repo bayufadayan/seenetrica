@@ -2,8 +2,11 @@ import { Clapperboard, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import { formatRating } from "../../utils/formatters";
 import { Poster } from "../ui/Poster";
+import { useArchive } from "../../context/ArchiveContext";
 
 export function MovieCard({ movie, subtitle, dateBadge, inTheater = false, rewatchLabel = "" }) {
+  const { settings } = useArchive();
+  const rating = formatRating(movie.rating, settings?.rating_display);
   const detail = `/movies/${encodeURIComponent(movie.id)}`;
   const cardSubtitle =
     subtitle ||
@@ -40,10 +43,10 @@ export function MovieCard({ movie, subtitle, dateBadge, inTheater = false, rewat
         </div>
         <span
           className="rating"
-          aria-label={`Rating ${formatRating(movie.rating)}`}
+          aria-label={`Rating ${rating}`}
         >
           <Star aria-hidden="true" />
-          {formatRating(movie.rating)}
+          {rating}
         </span>
       </div>
     </article>

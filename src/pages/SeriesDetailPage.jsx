@@ -11,14 +11,14 @@ import { CategoryIcon } from "../features/categories/components/CategoryIcon";
 import { CategoryTitlePickerModal } from "../features/categories/components/CategoryTitlePickerModal";
 import { useCategories } from "../features/categories/context/CategoriesProvider";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
-import { today } from "../utils/formatters";
+import { today, formatRating } from "../utils/formatters";
 import { createTimeline, normalizeTimelines } from "../features/categories/utils/timeline.util";
 import "../features/categories/styles/series.css";
 
 export default function SeriesDetailPage() {
   const { categorySlug } = useParams();
   const categories = useCategories();
-  const { movies, history, loading: archiveLoading, error: archiveError } = useArchive();
+  const { movies, history, loading: archiveLoading, error: archiveError, settings } = useArchive();
   const toast = useToast();
   const navigate = useNavigate();
   const series = categories.categories.find((item) => item.slug === categorySlug && item.kind === "series");
@@ -204,7 +204,7 @@ export default function SeriesDetailPage() {
               const movie = movieById.get(String(title.movieId));
               const watched = title.isWatched || watchedMovieIds.has(String(title.movieId)) || movie?.status === "watched";
               const rating = movie?.rating !== null && movie?.rating !== undefined && movie?.rating !== "" && Number.isFinite(Number(movie.rating))
-                ? Number(movie.rating).toFixed(1)
+                ? formatRating(movie.rating, settings?.rating_display)
                 : null;
               return (
                 <li className={`series-timeline-item ${watched ? "is-watched" : ""} ${draggedId === title.id ? "is-dragged" : ""}`} key={title.id} draggable={editing} onDragStart={() => setDraggedId(title.id)} onDragOver={(event) => { if (editing) event.preventDefault(); }} onDrop={(event) => { event.preventDefault(); moveTitle(draggedId, title.id, timeline.id); setDraggedId(null); }} onDragEnd={() => setDraggedId(null)}>

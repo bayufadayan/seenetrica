@@ -161,7 +161,7 @@ export const archiveService = {
     if (!Array.isArray(movies) || !Array.isArray(history)) {
       throw new Error("The archive returned an invalid data format.");
     }
-    const archive = { movies, history, memories, favorites: Array.isArray(data.favorites) ? data.favorites : [] };
+    const archive = { movies, history, memories, favorites: Array.isArray(data.favorites) ? data.favorites : [], settings: data.settings && typeof data.settings === "object" ? data.settings : { rating_display: "detail" } };
     await cacheDb.putArchiveSnapshot(archive);
     return archive;
   },

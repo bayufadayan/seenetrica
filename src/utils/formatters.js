@@ -14,10 +14,12 @@ export function formatDate(value, options = {}) {
   }).format(new Date(`${String(value).slice(0, 10)}T12:00:00`));
 }
 
-export function formatRating(value) {
+export function formatRating(value, mode = "detail") {
   if (value === null || value === undefined || value === "") return "N/A";
   const number = Number(value);
-  return Number.isInteger(number) ? String(number) : number.toFixed(1);
+  if (!Number.isFinite(number)) return "N/A";
+  const shown = mode === "whole" ? Math.floor(number) : mode === "half" ? Math.floor(number * 2) / 2 : number;
+  return String(shown);
 }
 
 export function formatRuntime(minutes) {

@@ -2,6 +2,12 @@
 
 `Code.gs` is the Google Apps Script source used by `/api/data`.
 
+The rating display preference is stored in the script property
+`RATING_DISPLAY_MODE` (`detail`, `half`, or `whole`); it defaults to `detail`
+and needs no spreadsheet columns. Rating display never alters saved scores.
+Logging a viewing keeps an existing rating unless a new rating is explicitly
+supplied; a supplied rating updates the movie's single stored rating.
+
 Favorites use a `favorites` sheet with `id`, `kind`, `item_id`, `name`,
 `image_url`, `sort_order`, and `created_at` columns. After deploying the updated
 script, the sheet is created automatically on the first favorite save. Movie

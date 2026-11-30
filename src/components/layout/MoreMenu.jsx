@@ -1,4 +1,4 @@
-import { Clapperboard, EllipsisVertical, Trophy, Heart, UserRound } from "lucide-react";
+import { Clapperboard, EllipsisVertical, Trophy, Heart, UserRound, Settings } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./MoreMenu.css";
@@ -40,7 +40,7 @@ export function MoreMenu() {
     <div className="nav-category nav-more" ref={rootRef}>
       <button
         ref={triggerRef}
-        className={`nav-destination is-icon-only ${moviesActive || leaderboardsActive || location.pathname.startsWith("/favorites/") ? "is-active" : ""}`}
+        className={`nav-destination is-icon-only ${moviesActive || leaderboardsActive || location.pathname.startsWith("/favorites/") || location.pathname === "/settings" ? "is-active" : ""}`}
         type="button"
         aria-label="More navigation"
         title="More"
@@ -72,6 +72,7 @@ export function MoreMenu() {
           </Link>
           <Link className={`nav-category-item ${location.pathname === "/favorites/movies" ? "is-active" : ""}`} role="menuitem" to="/favorites/movies" onClick={() => setOpen(false)}><Heart aria-hidden="true" /><span>Favorite Movies</span></Link>
           <Link className={`nav-category-item ${location.pathname === "/favorites/actors" ? "is-active" : ""}`} role="menuitem" to="/favorites/actors" onClick={() => setOpen(false)}><UserRound aria-hidden="true" /><span>Favorite Actors</span></Link>
+          <Link className={`nav-category-item ${location.pathname === "/settings" ? "is-active" : ""}`} role="menuitem" to="/settings" onClick={() => setOpen(false)}><Settings aria-hidden="true" /><span>Settings</span></Link>
         </div>
       )}
     </div>

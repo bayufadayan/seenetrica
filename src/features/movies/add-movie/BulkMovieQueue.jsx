@@ -1,6 +1,7 @@
 import { Info, PenLine, Plus, Upload, X } from "lucide-react";
 import { Poster } from "../../../components/ui/Poster";
-import { formatMonth } from "../../../utils/formatters";
+import { formatMonth, formatRating } from "../../../utils/formatters";
+import { useArchive } from "../../../context/ArchiveContext";
 
 export function BulkMovieQueue({ batch }) {
   const titleCount = batch.queue.length;
@@ -43,7 +44,8 @@ export function BulkMovieQueue({ batch }) {
 }
 
 function QueueItem({ item, index, saving, onEdit, onRemove }) {
-  const rating = item.rating === "" ? "No rating" : `${item.rating}/10`;
+  const { settings } = useArchive();
+  const rating = item.rating === "" ? "No rating" : `${formatRating(item.rating, settings?.rating_display)}/10`;
 
   return (
     <article className="bulk-queue-item">

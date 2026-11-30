@@ -1,0 +1,40 @@
+.rating-input { min-width: 0; margin-block: 8px 14px; }
+.rating-method { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
+.rating-method legend { margin-bottom: 10px; font-size: .79rem; font-weight: 700; }
+.rating-method legend span { color: var(--muted); font-weight: 500; }
+.rating-method-option { display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: .75rem; cursor: pointer; }
+.rating-method-option.is-selected { border-color: var(--ink); background: var(--ink); color: var(--white); }
+.rating-method-option input, .rating-question-options input { accent-color: var(--accent); }
+.rating-input-hint { margin: 9px 0; color: var(--muted); font-size: .72rem; line-height: 1.5; }
+.rating-number-field, .rating-grade-field { width: min(100%, 320px); margin-top: 16px; }
+.rating-clear { margin-top: 10px; font-size: .72rem; }
+.rating-questionnaire { max-width: 640px; padding: 20px; margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(251,250,246,.7); }
+.rating-question-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 16px; color: var(--muted); font-size: .62rem; font-weight: 700; letter-spacing: .05em; }
+.rating-question-header span:first-child { color: var(--accent-dark); }
+.rating-question-options { display: grid; gap: 7px; margin: 0; padding: 0; border: 0; }
+.rating-question-options legend { margin-bottom: 13px; font-family: var(--font-serif); font-size: 1.3rem; line-height: 1.2; }
+.rating-question-options label { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: .78rem; cursor: pointer; }
+.rating-question-options label.is-selected { border-color: #b38538; background: #f7efd9; }
+.rating-question-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 15px; }
+.rating-question-actions .secondary-button { min-height: 38px; }
+.rating-suggestion { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; margin-top: 18px; padding: 16px; border: 1px solid #d8bd7c; border-radius: 10px; background: #f8efd7; }
+.rating-suggestion > div { display: grid; gap: 2px; }
+.rating-suggestion span { color: #856322; font-size: .62rem; font-weight: 700; letter-spacing: .08em; }
+.rating-suggestion strong { font-family: var(--font-serif); font-size: 2rem; font-weight: 400; line-height: 1; }
+.rating-suggestion strong small { color: var(--muted); font-size: .9rem; }
+.rating-suggestion p { margin: 0; font-size: .76rem; }
+.rating-settings-page { padding-block: clamp(55px, 7vw, 95px) 110px; }
+.rating-settings-heading { padding-bottom: 30px; border-bottom: 1px solid var(--line); }
+.rating-settings-heading h1 { margin: 0; font: 400 clamp(3rem, 6vw, 5rem)/1 var(--font-serif); letter-spacing: -.06em; }
+.rating-settings-heading p:last-child { margin: 16px 0 0; color: var(--muted); }
+.rating-settings-section { max-width: 730px; padding-top: 34px; }
+.rating-settings-section h2 { margin-bottom: 8px; font: 400 1.8rem var(--font-serif); }
+.rating-settings-section > p { color: var(--muted); font-size: .84rem; }
+.rating-settings-choices { display: grid; gap: 10px; margin: 24px 0; padding: 0; border: 0; }
+.rating-settings-choice { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; }
+.rating-settings-choice.is-selected { border-color: #aa7d2a; background: #f8f1df; }
+.rating-settings-choice input { accent-color: var(--accent); }
+.rating-settings-choice strong, .rating-settings-choice small { display: block; }
+.rating-settings-choice strong { font-size: .84rem; }
+.rating-settings-choice small { margin-top: 3px; color: var(--muted); font-size: .7rem; }
+.rating-settings-choice b { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; }

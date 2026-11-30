@@ -10,7 +10,7 @@ import "./LeaderboardsPage.css";
 
 export default function LeaderboardsPage() {
   useDocumentTitle("Leaderboards");
-  const { movies, history, loading, error } = useArchive();
+  const { movies, history, loading, error, settings } = useArchive();
   const entries = useMemo(() => {
     const watchedIds = new Set(history.map((entry) => String(entry.movie_id)));
     return movies.filter((movie) => movie.status === "watched" || watchedIds.has(String(movie.id)))
@@ -53,14 +53,14 @@ export default function LeaderboardsPage() {
 
       {loading ? <LoadingState>Loading your leaderboard…</LoadingState> : error ? <ErrorState>Your leaderboard could not be loaded.</ErrorState> : ranked.length ? (
         <>
-          <div className="leaderboards-summary"><span>{ranked.length} {ranked.length === 1 ? "rated title" : "rated titles"}</span><span>Sorted by your rating</span></div>
+          <div className="leaderboards-summary"><span>{ranked.length} {ranked.length === 1 ? "rated title" : "rated titles"}</span><span>Sorted by original rating</span></div>
           <section className="leaderboards-featured" aria-label={`Top films of ${selectedYear}`}>
-            {ranked.slice(0, 3).map((entry, index) => <FeaturedFilm entry={entry} rank={index + 1} key={entry.movie.id} />)}
+            {ranked.slice(0, 3).map((entry, index) => <FeaturedFilm entry={entry} rank={index + 1} mode={settings?.rating_display} key={entry.movie.id} />)}
           </section>
           {ranked.length > 3 && <section className="leaderboards-rest" aria-label="More ranked films">
             <div className="leaderboards-list-heading"><h2>More from {selectedYear}</h2><span>{ranked.length - 3} titles</span></div>
             <ol start={4}>
-              {ranked.slice(3).map((entry, index) => <RankedFilm entry={entry} rank={index + 4} key={entry.movie.id} />)}
+              {ranked.slice(3).map((entry, index) => <RankedFilm entry={entry} rank={index + 4} mode={settings?.rating_display} key={entry.movie.id} />)}
             </ol>
           </section>}
         </>
@@ -69,7 +69,7 @@ export default function LeaderboardsPage() {
   );
 }
 
-function FeaturedFilm({ entry, rank }) {
+function FeaturedFilm({ entry, rank, mode }) {
   return <article className={`leaderboard-featured-film leaderboard-rank-${rank}`}>
     <div className="leaderboard-card-heading">
       <span className="leaderboard-card-rank">{String(rank).padStart(2, "0")}</span>
@@ -84,16 +84,16 @@ function FeaturedFilm({ entry, rank }) {
     <div className="leaderboard-featured-meta">
       <Link className="leaderboard-title" to={`/movies/${encodeURIComponent(entry.movie.id)}`}>{entry.movie.title}</Link>
       <span className="leaderboard-film-year">{entry.movie.release_date?.slice(0, 4) || "Year unknown"} · {entry.movie.media_type}</span>
-      <span className="leaderboard-rating"><Star aria-hidden="true" fill="currentColor" /> {formatRating(entry.rating)} <small>/ 10</small></span>
+      <span className="leaderboard-rating"><Star aria-hidden="true" fill="currentColor" /> {formatRating(entry.rating, mode)} <small>/ 10</small></span>
     </div>
   </article>;
 }
 
-function RankedFilm({ entry, rank }) {
+function RankedFilm({ entry, rank, mode }) {
   return <li className="leaderboard-ranked-film">
     <span className="leaderboard-list-rank">{String(rank).padStart(2, "0")}</span>
     <Link className="leaderboard-list-poster" to={`/movies/${encodeURIComponent(entry.movie.id)}`}><Poster src={entry.movie.poster_url} alt="" loading="lazy" /></Link>
     <div className="leaderboard-list-copy"><Link to={`/movies/${encodeURIComponent(entry.movie.id)}`}>{entry.movie.title}</Link><span>{entry.movie.release_date?.slice(0, 4) || "Year unknown"} · {entry.movie.media_type}</span></div>
-    <span className="leaderboard-rating"><Star aria-hidden="true" fill="currentColor" /> {formatRating(entry.rating)} <small>/ 10</small></span>
+    <span className="leaderboard-rating"><Star aria-hidden="true" fill="currentColor" /> {formatRating(entry.rating, mode)} <small>/ 10</small></span>
   </li>;
 }

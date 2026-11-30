@@ -21,6 +21,7 @@ import UnknownDateHistoryPage from "../pages/UnknownDateHistoryPage";
 import LeaderboardsPage from "../pages/LeaderboardsPage";
 import FavoritesPage from "../pages/FavoritesPage";
 import MovieFavoritesPage from "../pages/MovieFavoritesPage";
+import SettingsPage from "../pages/SettingsPage";
 
 function LegacyDetailRedirect() {
   const [params] = useSearchParams();
@@ -45,6 +46,7 @@ export function AppRoutes() {
         <Route path="cinema" element={<CinemaPage />} />
         <Route path="movies" element={<AllMoviesPage />} />
         <Route path="leaderboards" element={<LeaderboardsPage />} />
+        <Route path="settings" element={<SettingsPage />} />
         <Route path="favorites/movies" element={<MovieFavoritesPage key="movies" />} />
         <Route path="favorites/franchises/:franchiseId" element={<MovieFavoritesPage key="franchise" />} />
         <Route path="favorites/actors" element={<FavoritesPage key="actors" kind="actor" />} />

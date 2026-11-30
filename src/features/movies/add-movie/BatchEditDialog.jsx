@@ -3,6 +3,9 @@ import { useState } from "react";
 import { Poster } from "../../../components/ui/Poster";
 import { FormField } from "./FormField";
 import { getLastDateOfMonth } from "./addMovie.utils";
+import { RatingInput } from "../../rating/RatingInput";
+import { useArchive } from "../../../context/ArchiveContext";
+import { formatRating } from "../../../utils/formatters";
 
 export function BatchEditDialog({ item, period, onClose, onSave }) {
   const [form, setForm] = useState(item);
@@ -70,13 +73,14 @@ function DialogHeader({ onClose }) {
 }
 
 function MoviePreview({ form }) {
+  const { settings } = useArchive();
   return (
     <div className="batch-edit-preview">
       <Poster src={form.poster_url} alt="" />
       <div>
         <strong>{form.title || "Untitled"}</strong>
         <span>
-          {form.media_type} · {form.rating === "" ? "No rating" : `${form.rating}/10`}
+          {form.media_type} · {form.rating === "" ? "No rating" : `${formatRating(form.rating, settings?.rating_display)}/10`}
         </span>
       </div>
     </div>
@@ -116,16 +120,7 @@ function EditFields({ form, period, onChange }) {
           onChange={(event) => onChange("runtime_minutes", event.target.value)}
         />
       </FormField>
-      <FormField label="Rating (0–10)">
-        <input
-          type="number"
-          min="0"
-          max="10"
-          step="0.1"
-          value={form.rating}
-          onChange={(event) => onChange("rating", event.target.value)}
-        />
-      </FormField>
+      <RatingInput value={form.rating} onChange={(rating) => onChange("rating", rating)} hint="If this title already exists, entering a rating updates its saved rating." />
       <FormField label="Exact watched date (optional)">
         <input
           type="date"

@@ -1,5 +1,6 @@
 import { FormField } from "./FormField";
 import { MovieReviewField } from "./MovieReviewField";
+import { RatingInput } from "../../rating/RatingInput";
 
 export function SingleMovieDetailsFields({ form, speech, onChange }) {
   return (
@@ -68,16 +69,7 @@ export function SingleMovieDetailsFields({ form, speech, onChange }) {
         />
       </FormField>
 
-      <FormField label="Your rating (0–10)">
-        <input
-          type="number"
-          min="0"
-          max="10"
-          step="0.1"
-          value={form.rating}
-          onChange={(event) => onChange("rating", event.target.value)}
-        />
-      </FormField>
+      <RatingInput value={form.rating} onChange={(rating) => onChange("rating", rating)} />
 
       <MovieReviewField form={form} speech={speech} onChange={onChange} />
     </div>

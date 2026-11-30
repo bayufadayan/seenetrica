@@ -19,10 +19,11 @@ import {
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useEscape } from "../hooks/useEscape";
 import { annotateRewatchNumbers, getRewatchLabel } from "../features/history/rewatch.util";
+import { RatingInput } from "../features/rating/RatingInput";
 
 export default function MovieDetailPage() {
   const { movieId } = useParams();
-  const { movies, history, memories, loading, error, refresh } = useArchive();
+  const { movies, history, memories, loading, error, refresh, settings } = useArchive();
   const toast = useToast();
   const location = useLocation();
   const navigate = useNavigate();
@@ -35,6 +36,7 @@ export default function MovieDetailPage() {
   });
   const [edit, setEdit] = useState(null);
   const [viewingBusy, setViewingBusy] = useState(false);
+  const [viewingRating, setViewingRating] = useState("");
   const [editBusy, setEditBusy] = useState(false);
   useEscape(
     () => {
@@ -119,10 +121,11 @@ export default function MovieDetailPage() {
     try {
       await archiveService.writeAction(
         "addViewing",
-        { movie_id: movie.id, ...viewing, ...(dateUnknown ? { date_unknown: true, watched_at: "" } : {}) },
+        { movie_id: movie.id, ...viewing, ...(viewingRating !== "" ? { rating: Number(viewingRating) } : {}), ...(dateUnknown ? { date_unknown: true, watched_at: "" } : {}) },
         pin,
       );
       await refresh();
+      setViewingRating("");
       toast("Viewing added to history.");
     } catch (nextError) {
       toast(nextError.message, "error");
@@ -202,7 +205,7 @@ export default function MovieDetailPage() {
               {formatRuntime(movie.runtime_minutes)}
             </span>
             <span className="detail-fact">
-              ★ {formatRating(movie.rating)} / 10
+              ★ {formatRating(movie.rating, settings?.rating_display)} / 10
             </span>
             <span className="detail-fact">
               {movie.external_source === "tmdb" ? "TMDB entry" : "Manual entry"}
@@ -287,6 +290,7 @@ export default function MovieDetailPage() {
                 />
                 Watched in a theater
               </label>
+              <RatingInput value={viewingRating} disabled={viewingBusy} onChange={setViewingRating} hint="Leave empty to keep the existing rating. Enter a rating to update it." />
               <div className="form-actions is-full">
                 <button
                   className="secondary-button"
@@ -340,19 +344,7 @@ export default function MovieDetailPage() {
                     <option value="unlisted">Unlisted</option>
                   </select>
                 </label>
-                <label className="form-field">
-                  <span>Rating (0–10)</span>
-                  <input
-                    type="number"
-                    min="0"
-                    max="10"
-                    step="0.1"
-                    value={edit.rating}
-                    onChange={(e) =>
-                      setEdit((value) => ({ ...value, rating: e.target.value }))
-                    }
-                  />
-                </label>
+                <RatingInput value={edit.rating} disabled={editBusy} onChange={(rating) => setEdit((value) => ({ ...value, rating }))} />
                 <label className="form-field is-full">
                   <span>Review or impression</span>
                   <textarea

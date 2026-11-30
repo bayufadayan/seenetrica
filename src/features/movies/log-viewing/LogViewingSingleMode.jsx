@@ -11,6 +11,7 @@ import { createMovieForm, createMoviePayload, getLastDateOfMonth } from "../add-
 import { findMoviesWithSameTitle } from "../movie-identity.util";
 import "../add-movie/SingleMovieMode.css";
 import { findMoviesByIdentity } from "../movie-identity.util";
+import { RatingInput } from "../../rating/RatingInput";
 import "./LogViewingSingleMode.css";
 
 export function LogViewingSingleMode({ preset, requestedMovieId, onProgress }) {
@@ -20,6 +21,7 @@ export function LogViewingSingleMode({ preset, requestedMovieId, onProgress }) {
   const [search, setSearch] = useState("");
   const [picked, setPicked] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [ratingDraft, setRatingDraft] = useState({ key: "", value: "" });
   const [viewing, setViewing] = useState({
     watched_at: preset.watchedAt || (preset.period && !today().startsWith(preset.period) ? "" : today()),
     watched_in_theater: preset.inTheater,
@@ -27,6 +29,8 @@ export function LogViewingSingleMode({ preset, requestedMovieId, onProgress }) {
 
   const requestedMovie = movies.find((movie) => String(movie.id) === String(requestedMovieId));
   const selected = picked || (requestedMovie ? { kind: "existing", movie: requestedMovie } : null);
+  const selectionKey = selected?.kind === "existing" ? `saved:${selected.movie.id}` : selected?.kind === "tmdb" ? `tmdb:${selected.movie.media_type}:${selected.movie.external_id}` : "";
+  const rating = ratingDraft.key === selectionKey ? ratingDraft.value : "";
   const matchingMovies = search.trim()
     ? movies.filter((movie) => String(movie.title || "").toLowerCase().includes(search.trim().toLowerCase())).slice(0, 25)
     : [...movies].sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || ""))).slice(0, 12);
@@ -64,6 +68,7 @@ export function LogViewingSingleMode({ preset, requestedMovieId, onProgress }) {
             allow_same_title: Boolean(selected.allowSameTitle),
             viewing,
           };
+      if (rating !== "") payload.rating = Number(rating);
       const result = await archiveService.writeAction("logViewing", payload, pin);
       await refresh();
       toast(result.created ? "Movie and viewing saved." : "Viewing added to the existing movie.");
@@ -143,12 +148,13 @@ export function LogViewingSingleMode({ preset, requestedMovieId, onProgress }) {
                 <input type="date" required value={viewing.watched_at} min={preset.period ? `${preset.period}-01` : undefined} max={getLastDateOfMonth(preset.period) || undefined} onChange={(event) => setViewing((state) => ({ ...state, watched_at: event.target.value }))} />
               </label>
               <label className="checkbox-field is-full"><input type="checkbox" checked={viewing.watched_in_theater} onChange={(event) => setViewing((state) => ({ ...state, watched_in_theater: event.target.checked }))} />Watched in a theater</label>
+              <RatingInput key={selectionKey} value={rating} disabled={saving} onChange={(value) => setRatingDraft({ key: selectionKey, value })} hint={selected.kind === "existing" ? "Leave empty to keep the existing rating. Enter a rating to update it." : "Add a rating now, or leave it empty."} />
             </div>
             <div className="form-actions">
               <button className="primary-button" type="submit" disabled={saving || Boolean(error && !movies.length)}>{saving ? "Saving…" : "Save Viewing"}</button>
               <button className="text-button" type="button" disabled={saving} onClick={() => setPicked({ kind: "empty" })}>Change title</button>
             </div>
-            <p className="log-viewing-footnote">This records a viewing without overwriting any existing rating or review.</p>
+            <p className="log-viewing-footnote">Your existing review stays unchanged.</p>
           </form>
         )}
       </div>

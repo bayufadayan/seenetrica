@@ -3475,6 +3475,18 @@ function updateFavorites(payload) {
   }
 }
 
+function getSettings() {
+  const stored = PropertiesService.getScriptProperties().getProperty("RATING_DISPLAY_MODE");
+  return { rating_display: ["detail", "half", "whole"].includes(stored) ? stored : "detail" };
+}
+
+function updateSettings(payload) {
+  const ratingDisplay = String(payload.rating_display || "");
+  if (!["detail", "half", "whole"].includes(ratingDisplay)) throw new Error("Invalid rating display mode.");
+  PropertiesService.getScriptProperties().setProperty("RATING_DISPLAY_MODE", ratingDisplay);
+  return getSettings();
+}
+
 function getAllData() {
   const cached = readCachedData(
     READ_CACHE_KEYS.ALL,
@@ -3488,6 +3500,7 @@ function getAllData() {
   const categorized = getCategorizedData();
 
   const data = {
+    settings: getSettings(),
     favorites: readOptionalSheet(SHEET_NAMES.FAVORITES),
     movies: readSheet(
       SHEET_NAMES.MOVIES,
@@ -3661,7 +3674,7 @@ function createMovies(payload) {
       );
       const movie = upserted.movie;
       const movieIndex = movies.findIndex((record) => String(record.id) === String(movie.id));
-      movies[movieIndex] = { ...movie, status: "watched", updated_at: timestamp };
+      movies[movieIndex] = { ...movie, status: "watched", ...(normalizedMovie.rating !== null ? { rating: normalizedMovie.rating } : {}), updated_at: timestamp };
       let historyEntry = null;
 
       if (normalizedMovie.status === "watched") {
@@ -3889,6 +3902,7 @@ function logViewing(payload) {
     const updatedMovie = {
       ...movie,
       status: "watched",
+      ...(Object.prototype.hasOwnProperty.call(payload, "rating") ? { rating: optionalNumber(payload.rating, "Rating", { min: 0, max: 10 }) } : {}),
       updated_at: timestamp,
     };
     const index = movies.findIndex((record) => String(record.id) === String(movie.id));
@@ -3946,6 +3960,7 @@ function addViewing(payload) {
     const updatedMovie = {
       ...movie,
       status: "watched",
+      ...(Object.prototype.hasOwnProperty.call(payload, "rating") ? { rating: optionalNumber(payload.rating, "Rating", { min: 0, max: 10 }) } : {}),
       updated_at: nowString(),
     };
 
@@ -4243,6 +4258,9 @@ function doPost(e) {
     let data;
 
     switch (body.action) {
+      case "updateSettings":
+        data = updateSettings(body.data || {});
+        break;
       case "updateFavorites":
         data = updateFavorites(body.data || {});
         break;
