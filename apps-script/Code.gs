@@ -134,6 +134,7 @@ const MOVIE_HEADERS = [
   "poster_url",
   "release_date",
   "re_release_date",
+  "is_featured",
   "media_type",
   "runtime_minutes",
   "status",
@@ -165,7 +166,7 @@ const CATEGORY_ICON_FOLDER =
 
 const MAX_SYNC_RECORDS = 2000;
 
-const CATEGORIZED_SCHEMA_VERSION = "5";
+const CATEGORIZED_SCHEMA_VERSION = "6";
 
 const READ_CACHE_SECONDS = 20;
 
@@ -1070,6 +1071,7 @@ function normalizeMovieInput(input) {
       "Release date",
     ),
     re_release_date: normalizeReReleaseDate(input.re_release_date),
+    is_featured: booleanFromCell(input.is_featured),
     media_type: mediaType,
     runtime_minutes: optionalNumber(
       input.runtime_minutes,
@@ -3513,7 +3515,7 @@ function getAllData() {
   const categorized = getCategorizedData();
 
   const data = {
-    features: { re_release_date: true },
+    features: { re_release_date: true, planned_featured: true },
     settings: getSettings(),
     favorites: readOptionalSheet(SHEET_NAMES.FAVORITES),
     movies: readSheet(
@@ -3741,7 +3743,7 @@ function updateMovie(payload) {
 
   // Ensure the optional column exists even if the first request after a
   // deployment is a write instead of an archive read.
-  if (Object.prototype.hasOwnProperty.call(payload, "re_release_date")) {
+  if (Object.prototype.hasOwnProperty.call(payload, "re_release_date") || Object.prototype.hasOwnProperty.call(payload, "is_featured")) {
     ensureCategorizedSheets();
   }
 

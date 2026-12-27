@@ -160,6 +160,25 @@
   min-width: 0;
 }
 
+.release-featured-badge {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border: 1px solid rgba(233, 198, 119, .7);
+  border-radius: 999px;
+  background: rgba(32, 27, 17, .92);
+  color: #f7d987;
+  font-size: .63rem;
+  font-weight: 800;
+}
+
+.release-featured-badge svg { width: 12px; height: 12px; }
+
 .release-card-actions {
   position: absolute;
   z-index: 5;
@@ -204,6 +223,14 @@
   border-radius: 10px;
   background: var(--surface);
   box-shadow: 0 8px 20px rgba(23, 23, 21, 0.15);
+}
+
+.release-actions-menu.is-floating {
+  position: fixed;
+  z-index: 1000;
+  right: auto;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
 }
 
 .release-actions-menu button {

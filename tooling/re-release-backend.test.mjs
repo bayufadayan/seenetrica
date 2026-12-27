@@ -43,4 +43,24 @@ describe("re-release storage", () => {
     expect(api.state.movie.release_date).toBe("2014-11-07");
     expect(api.state.movie.status).toBe("watched");
   });
+
+  it("adds and removes a featured mark without changing dates, rating or status", () => {
+    const api = backend();
+    api.updateMovie({ id: "MOV-1", status: "plan", re_release_date: "2026-12-20" });
+    api.updateMovie({ id: "MOV-1", is_featured: true });
+    expect(api.state.movie).toMatchObject({ is_featured: true, status: "plan", release_date: "2014-11-07", re_release_date: "2026-12-20", rating: 9.7 });
+    expect(api.MOVIE_HEADERS).toContain("is_featured");
+    expect(api.state.migration).toBe(2);
+    api.updateMovie({ id: "MOV-1", is_featured: false });
+    expect(api.state.movie.is_featured).toBe(false);
+    expect(api.state.movie.re_release_date).toBe("2026-12-20");
+  });
+
+  it("updates the original date and moves to Watchlist without altering the re-release date", () => {
+    const api = backend();
+    api.updateMovie({ id: "MOV-1", status: "plan", re_release_date: "2026-12-20" });
+    api.updateMovie({ id: "MOV-1", release_date: "2014-11-05" });
+    api.updateMovie({ id: "MOV-1", status: "watchlist" });
+    expect(api.state.movie).toMatchObject({ status: "watchlist", release_date: "2014-11-05", re_release_date: "2026-12-20", rating: 9.7, review: "Favorite" });
+  });
 });
