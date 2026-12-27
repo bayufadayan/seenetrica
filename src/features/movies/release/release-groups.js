@@ -28,12 +28,16 @@ export function formatReleaseDay(value) {
   return validDate ? dayFormatter.format(new Date(`${validDate}T12:00:00`)) : "Date TBA";
 }
 
-export function groupMoviesByReleaseMonth(movies, now = new Date()) {
+export function plannedReleaseDate(movie) {
+  return validReleaseDate(movie.re_release_date) || validReleaseDate(movie.release_date);
+}
+
+export function groupMoviesByReleaseMonth(movies, now = new Date(), dateForMovie = (movie) => movie.release_date) {
   const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
   const groups = new Map();
 
   for (const movie of movies) {
-    const releaseDate = validReleaseDate(movie.release_date);
+    const releaseDate = validReleaseDate(dateForMovie(movie));
     const key = releaseDate ? releaseDate.slice(0, 7) : "tba";
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(movie);
@@ -50,7 +54,7 @@ export function groupMoviesByReleaseMonth(movies, now = new Date()) {
       label: key === "tba" ? "Release Date TBA" : monthFormatter.format(new Date(`${key}-01T12:00:00`)),
       isCurrentMonth: key === thisMonth,
       movies: [...items].sort((left, right) => {
-        const dates = String(left.release_date || "").localeCompare(String(right.release_date || ""));
+        const dates = String(validReleaseDate(dateForMovie(left)) || "").localeCompare(String(validReleaseDate(dateForMovie(right)) || ""));
         if (dates) return dates;
         return titleCollator.compare(left.title || "", right.title || "") || String(left.id).localeCompare(String(right.id));
       }),

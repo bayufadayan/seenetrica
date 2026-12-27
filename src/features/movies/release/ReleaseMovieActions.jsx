@@ -6,6 +6,7 @@ import { useToast } from "../../../context/ToastContext";
 import { Modal } from "../../../components/ui/Modal";
 import { archiveService } from "../../../services/archive.service";
 import { tmdbService } from "../../../services/tmdb.service";
+import { ReReleaseModal } from "./ReReleaseModal";
 
 export function ReleaseMovieActions({ movie }) {
   const { refresh } = useArchive();
@@ -13,6 +14,7 @@ export function ReleaseMovieActions({ movie }) {
   const menuRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [dateOpen, setDateOpen] = useState(false);
+  const [reReleaseOpen, setReReleaseOpen] = useState(false);
   const [releaseDate, setReleaseDate] = useState("");
   const [busy, setBusy] = useState(false);
   const hasTmdb = movie.external_source === "tmdb" && Number(movie.external_id) > 0;
@@ -114,6 +116,7 @@ export function ReleaseMovieActions({ movie }) {
         </button>
         {menuOpen && (
           <div className="release-actions-menu" role="group" aria-label={`${movie.title} actions`}>
+            {movie.status === "plan" && <button type="button" onClick={() => { setMenuOpen(false); setReReleaseOpen(true); }}><CalendarDays aria-hidden="true" /> {movie.re_release_date ? "Edit re-release date" : "Set re-release date"}</button>}
             <button
               type="button"
               onClick={() => {
@@ -122,7 +125,7 @@ export function ReleaseMovieActions({ movie }) {
                 setMenuOpen(false);
               }}
             >
-              <CalendarDays aria-hidden="true" /> Edit release date
+              <CalendarDays aria-hidden="true" /> Edit original release date
             </button>
             <button
               type="button"
@@ -135,10 +138,11 @@ export function ReleaseMovieActions({ movie }) {
           </div>
         )}
       </div>
+      {reReleaseOpen && <ReReleaseModal movie={movie} onClose={() => setReReleaseOpen(false)} />}
       {dateOpen && createPortal(
-        <Modal title="Edit release date" busy={busy} onClose={() => setDateOpen(false)} className="release-edit-modal">
+        <Modal title="Edit original release date" busy={busy} onClose={() => setDateOpen(false)} className="release-edit-modal">
           <form onSubmit={saveReleaseDate} className="release-date-form">
-            <p>Update the release date for <strong>{movie.title}</strong>. Leave it empty to mark the date as TBA.</p>
+            <p>Update the original release date for <strong>{movie.title}</strong>. To plan a re-release, use the separate re-release option.</p>
             <label className="form-field">
               <span>Release date</span>
               <input type="date" value={releaseDate} onChange={(event) => setReleaseDate(event.target.value)} />

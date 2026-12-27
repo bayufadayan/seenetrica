@@ -1,4 +1,4 @@
-import { ArrowLeft, Clapperboard, MonitorPlay, Plus, Save } from "lucide-react";
+import { ArrowLeft, CalendarDays, Clapperboard, MonitorPlay, Plus, Save } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { MemoryGallery } from "../features/memories/MemoryGallery";
@@ -20,6 +20,8 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useEscape } from "../hooks/useEscape";
 import { annotateRewatchNumbers, getRewatchLabel } from "../features/history/rewatch.util";
 import { RatingInput } from "../features/rating/RatingInput";
+import { ReReleaseModal } from "../features/movies/release/ReReleaseModal";
+import "../features/movies/release/release.css";
 
 export default function MovieDetailPage() {
   const { movieId } = useParams();
@@ -38,6 +40,7 @@ export default function MovieDetailPage() {
   const [viewingBusy, setViewingBusy] = useState(false);
   const [viewingRating, setViewingRating] = useState("");
   const [editBusy, setEditBusy] = useState(false);
+  const [reReleaseOpen, setReReleaseOpen] = useState(false);
   useEscape(
     () => {
       if (activeMemory) setActiveMemory(null);
@@ -210,6 +213,10 @@ export default function MovieDetailPage() {
             <span className="detail-fact">
               {movie.external_source === "tmdb" ? "TMDB entry" : "Manual entry"}
             </span>
+          </div>
+          <div className="detail-rerelease">
+            {movie.status === "plan" && movie.re_release_date && <p>Re-release planned for {formatDate(movie.re_release_date)}.</p>}
+            <button className="secondary-button" type="button" onClick={() => setReReleaseOpen(true)}><CalendarDays aria-hidden="true" />{movie.status === "plan" && movie.re_release_date ? "Edit re-release date" : "Plan a re-release"}</button>
           </div>
           <section className="review-block">
             <h2>What stayed</h2>
@@ -385,6 +392,7 @@ export default function MovieDetailPage() {
           onSaved={refresh}
         />
       )}
+      {reReleaseOpen && <ReReleaseModal movie={movie} onClose={() => setReReleaseOpen(false)} />}
     </section>
   );
 }

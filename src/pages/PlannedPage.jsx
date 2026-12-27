@@ -4,7 +4,7 @@ import { PageHero } from "../components/common/PageHero";
 import { MovieCollectionTools } from "../components/common/MovieCollectionTools";
 import { EmptyState, ErrorState, LoadingState } from "../components/ui/States";
 import { ReleaseMonthSection } from "../features/movies/release/ReleaseMonthSection";
-import { groupMoviesByReleaseMonth } from "../features/movies/release/release-groups";
+import { groupMoviesByReleaseMonth, plannedReleaseDate } from "../features/movies/release/release-groups";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import "../features/movies/release/release.css";
 
@@ -20,7 +20,7 @@ export default function PlannedPage() {
       (!normalizedSearch || `${movie.title} ${movie.original_title || ""}`.toLowerCase().includes(normalizedSearch)) &&
       (type === "all" || movie.media_type === type),
   );
-  const groups = groupMoviesByReleaseMonth(shown);
+  const groups = groupMoviesByReleaseMonth(shown, new Date(), plannedReleaseDate);
 
   return (
     <>
@@ -48,7 +48,7 @@ export default function PlannedPage() {
           <ErrorState>The planned list could not be loaded.</ErrorState>
         ) : (
           <>
-            <p className="collection-status" role="status">{shown.length} {shown.length === 1 ? "title" : "titles"} shown · oldest releases first</p>
+            <p className="collection-status" role="status">{shown.length} {shown.length === 1 ? "title" : "titles"} shown · sorted by planned date</p>
             {groups.length ? (
               <div className="release-month-list">
                 {groups.map((group) => <ReleaseMonthSection key={group.key} group={group} timeline />)}

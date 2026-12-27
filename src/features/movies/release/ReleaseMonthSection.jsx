@@ -1,5 +1,5 @@
 import { ReleaseMovieCard } from "./ReleaseMovieCard";
-import { formatReleaseDay } from "./release-groups";
+import { formatReleaseDay, plannedReleaseDate, validReleaseDate } from "./release-groups";
 
 export function ReleaseMonthSection({ group, timeline = false }) {
   return (
@@ -17,7 +17,7 @@ export function ReleaseMonthSection({ group, timeline = false }) {
             {group.movies.map((movie) => (
               <div className="release-timeline-item" key={movie.id}>
                 <span className="release-timeline-node" aria-hidden="true" />
-                <time dateTime={movie.release_date || undefined} className="release-timeline-date">{formatReleaseDay(movie.release_date)}</time>
+                <time dateTime={plannedReleaseDate(movie) || undefined} className="release-timeline-date">{formatReleaseDay(plannedReleaseDate(movie))}{validReleaseDate(movie.re_release_date) && <span className="release-rerelease-label">Re-release</span>}</time>
                 <ReleaseMovieCard movie={movie} timeline />
               </div>
             ))}

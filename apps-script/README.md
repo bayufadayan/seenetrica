@@ -2,6 +2,11 @@
 
 `Code.gs` is the Google Apps Script source used by `/api/data`.
 
+Re-releases use an optional `re_release_date` column on the `movies` sheet.
+After deployment, the schema migration adds this column automatically and
+leaves existing `release_date` values untouched. Planned titles use the
+re-release date when set; clearing it returns to the original release date.
+
 The rating display preference is stored in the script property
 `RATING_DISPLAY_MODE` (`detail`, `half`, or `whole`); it defaults to `detail`
 and needs no spreadsheet columns. Rating display never alters saved scores.

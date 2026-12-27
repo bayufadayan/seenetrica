@@ -338,6 +338,10 @@
   padding-top: 18px;
 }
 
+.detail-rerelease { margin: 20px 0 32px; }
+.detail-rerelease p { margin: 0 0 10px; color: var(--accent-dark); font-size: .78rem; }
+.detail-rerelease .secondary-button { min-height: 40px; font-size: .76rem; }
+
 .detail-content h1 {
   max-width: 760px;
   margin-bottom: 20px;
@@ -352,7 +356,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 42px;
+  margin-bottom: 0;
 }
 
 .detail-fact {

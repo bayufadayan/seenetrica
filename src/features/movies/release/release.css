@@ -123,12 +123,20 @@
 
 .release-timeline-date {
   display: block;
-  min-height: 24px;
+  min-height: 38px;
   margin-bottom: 13px;
   text-align: center;
   color: var(--ink);
   font-size: 0.74rem;
   font-weight: 800;
+}
+
+.release-rerelease-label {
+  display: block;
+  margin-top: 3px;
+  color: var(--accent-dark);
+  font-size: .6rem;
+  font-weight: 700;
 }
 
 .release-timeline-track.is-tba::before {

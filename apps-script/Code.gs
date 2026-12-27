@@ -133,6 +133,7 @@ const MOVIE_HEADERS = [
   "title",
   "poster_url",
   "release_date",
+  "re_release_date",
   "media_type",
   "runtime_minutes",
   "status",
@@ -164,7 +165,7 @@ const CATEGORY_ICON_FOLDER =
 
 const MAX_SYNC_RECORDS = 2000;
 
-const CATEGORIZED_SCHEMA_VERSION = "4";
+const CATEGORIZED_SCHEMA_VERSION = "5";
 
 const READ_CACHE_SECONDS = 20;
 
@@ -458,6 +459,7 @@ function formatCellValue(value, header) {
   if (value instanceof Date) {
     if (
       header === "release_date" ||
+      header === "re_release_date" ||
       header === "watched_at" ||
       header === "memory_date"
     ) {
@@ -964,6 +966,16 @@ function optionalDate(
   return result;
 }
 
+function normalizeReReleaseDate(value) {
+  const date = optionalDate(value, "Re-release date");
+  if (!date) return null;
+  const parsed = new Date(`${date}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
+    throw new Error("Re-release date must be a valid calendar date.");
+  }
+  return date;
+}
+
 function normalizeMovieInput(input) {
   const externalSource =
     input.external_source === "tmdb"
@@ -1057,6 +1069,7 @@ function normalizeMovieInput(input) {
       input.release_date,
       "Release date",
     ),
+    re_release_date: normalizeReReleaseDate(input.re_release_date),
     media_type: mediaType,
     runtime_minutes: optionalNumber(
       input.runtime_minutes,
@@ -3500,6 +3513,7 @@ function getAllData() {
   const categorized = getCategorizedData();
 
   const data = {
+    features: { re_release_date: true },
     settings: getSettings(),
     favorites: readOptionalSheet(SHEET_NAMES.FAVORITES),
     movies: readSheet(
@@ -3724,6 +3738,12 @@ function updateMovie(payload) {
     "Movie ID",
     50,
   );
+
+  // Ensure the optional column exists even if the first request after a
+  // deployment is a write instead of an archive read.
+  if (Object.prototype.hasOwnProperty.call(payload, "re_release_date")) {
+    ensureCategorizedSheets();
+  }
 
   const lock =
     LockService.getScriptLock();
