@@ -4,7 +4,7 @@ import { formatRating } from "../../utils/formatters";
 import { Poster } from "../ui/Poster";
 import { useArchive } from "../../context/ArchiveContext";
 
-export function MovieCard({ movie, subtitle, dateBadge, inTheater = false, rewatchLabel = "" }) {
+export function MovieCard({ movie, subtitle, dateBadge, inTheater = false, rewatchLabel = "", featured = false }) {
   const { settings } = useArchive();
   const rating = formatRating(movie.rating, settings?.rating_display);
   const detail = `/movies/${encodeURIComponent(movie.id)}`;
@@ -16,7 +16,7 @@ export function MovieCard({ movie, subtitle, dateBadge, inTheater = false, rewat
       <Link
         className="poster-link"
         to={detail}
-        aria-label={`View ${movie.title} details`}
+        aria-label={`${featured ? "Featured. " : ""}View ${movie.title} details`}
       >
         <div className="poster-frame">
           <Poster
@@ -31,6 +31,7 @@ export function MovieCard({ movie, subtitle, dateBadge, inTheater = false, rewat
             </span>
           )}
           {dateBadge && <span className="planned-date">{dateBadge}</span>}
+          {featured && <span className="release-featured-badge"><Star aria-hidden="true" fill="currentColor" /> Featured</span>}
         </div>
       </Link>
       <div className="movie-meta">
