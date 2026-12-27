@@ -160,6 +160,21 @@
   min-width: 0;
 }
 
+.release-film-card.is-planned {
+  padding: 7px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+}
+
+.release-film-card.is-planned.is-featured {
+  border-color: #dfbf70;
+  background: linear-gradient(150deg, #f9e5a8 0%, #f8edcf 55%, #f8f1df 100%);
+  box-shadow: 0 8px 24px rgba(144, 105, 30, .09);
+}
+
+.release-film-card.is-planned .release-featured-badge { top: 17px; left: 17px; }
+.release-film-card.is-planned .release-card-actions { top: 16px; right: 16px; }
+
 .release-featured-badge {
   position: absolute;
   z-index: 2;
